@@ -1,15 +1,13 @@
 ---
-name: avatar-generator
+name: bmp-avatar-generator
 version: 0.1.0
-description: Generate a deterministic pixel-art avatar SVG from a seed string using the @bitmappunks/avatar-generator npm package (version 0.0.5, run via npx), and save it to a specified file path. Use this whenever the user asks to create, generate, make, or produce an avatar from a seed/name/id, including requests like "生成头像", "avatar for user X", "给我一个头像", "bitmappunks", or any mention of avatar generation tied to a deterministic input string.
+description: Generate a deterministic pixel-art avatar SVG from a seed string using the @bitmappunks/avatar-generator npm package (version 0.0.5, run via npx), and save it to a specified file path. Use this whenever the user asks to create, generate, make, or produce an avatar from a seed, name, or ID, including requests like "avatar for user X", "generate an avatar", "make me an avatar", "bitmappunks", or any mention of avatar generation tied to a deterministic input string.
 author: BitmapPunks
 license: MIT
 homepage: https://github.com/bitmappunks-com/avatar-generator-skill
 ---
 
 # Avatar Generator
-
-> [English](SKILL.md) · [中文](SKILL-zh.md)
 
 Generate a deterministic SVG avatar by running `@bitmappunks/avatar-generator@0.0.5` via `npx`. Same seed → same avatar.
 

@@ -1,5 +1,3 @@
-[English](README.md) · [中文](README-zh.md)
-
 # Avatar Generator Skill
 
 A skill that generates deterministic pixel-art avatars as SVG from any seed string. Powered by [`@bitmappunks/avatar-generator`](https://www.npmjs.com/package/@bitmappunks/avatar-generator), pinned to version `0.0.5` and invoked via `npx` — no global install required.
@@ -20,7 +18,7 @@ Clone into your agent's skills directory:
 
 ```bash
 cd ~/.claude/skills
-git clone https://github.com/bitmappunks-com/avatar-generator-skill.git avatar-generator
+git clone https://github.com/bitmappunks-com/avatar-generator-skill.git bmp-avatar-generator
 ```
 
 For other agents, substitute the appropriate skills directory (e.g. `~/.openclaw/workspace/skills` for OpenClaw).
@@ -28,7 +26,7 @@ For other agents, substitute the appropriate skills directory (e.g. `~/.openclaw
 ### Option 2: ClawHub (when available)
 
 ```bash
-clawhub install avatar-generator
+clawhub install bmp-avatar-generator
 ```
 
 The skill runs `@bitmappunks/avatar-generator@0.0.5` on demand via `npx`; the first call downloads it into the npx cache, later calls reuse the cache.
@@ -37,9 +35,9 @@ The skill runs `@bitmappunks/avatar-generator@0.0.5` on demand via `npx`; the fi
 
 Once installed, the agent activates this skill when you ask it to generate an avatar from a seed:
 
-- "给 `alice` 生成一个头像，存到 `./alice.svg`"
 - "make an avatar for `user-42` at `/tmp/u42.svg`"
-- "生成头像 seed=`hello`"
+- "generate an avatar for `alice` and save it to `./alice.svg`"
+- "create an avatar with seed `hello`"
 
 The agent will call:
 
