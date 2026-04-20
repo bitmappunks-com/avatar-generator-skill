@@ -28,7 +28,7 @@ git clone https://github.com/bitmappunks-com/avatar-generator-skill.git avatar-g
 ### 方式 2：ClawHub（可用时）
 
 ```bash
-clawhub install avatar-generator
+clawhub install bmp-avatar-generator
 ```
 
 skill 通过 `npx` 按需运行 `@bitmappunks/avatar-generator@0.0.5`；首次调用会把它下载进 npx 缓存，之后的调用直接复用缓存。
@@ -47,11 +47,13 @@ agent 最终会执行：
 npx -y @bitmappunks/avatar-generator@0.0.5 --out "<path>" --seed "<seed>"
 ```
 
+如果没有提供 seed，agent 应默认使用当前 Unix 时间戳（秒）作为 seed，这样每次都会不一样，同时仍然能记录本次实际使用的 seed。
+
 ## 输入参数
 
 | 参数 | 必填 | 说明 |
 |------|------|------|
-| `seed` | 建议提供 | 任意字符串。同一 seed → 同一头像。只有在明确想要随机头像时才省略。 |
+| `seed` | 选填 | 任意字符串。同一 seed → 同一头像。如果未提供，默认使用当前 Unix 时间戳（秒），这样每次生成都不同，但仍可复现本次结果。 |
 | `output path` | 必填 | `.svg` 的绝对或相对路径。如果传目录，skill 会自动拼接 `<seed>.svg`。 |
 
 ## 输出

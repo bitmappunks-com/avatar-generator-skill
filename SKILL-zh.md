@@ -1,6 +1,6 @@
 ---
-name: avatar-generator
-version: 0.1.0
+name: bmp-avatar-generator
+version: 0.1.1
 description: 使用 @bitmappunks/avatar-generator npm 包（锁定 0.0.5 版本，通过 npx 运行）根据 seed 字符串生成确定性的像素风 SVG 头像，并保存到指定路径。只要用户要求基于 seed/name/id 创建、生成、制作头像——比如 "生成头像"、"avatar for user X"、"给我一个头像"、"bitmappunks"——都用这个 skill。
 author: BitmapPunks
 license: MIT
@@ -17,10 +17,10 @@ homepage: https://github.com/bitmappunks-com/avatar-generator-skill
 
 ## 必需输入
 
-1. **seed** —— 用来确定性地产生头像的字符串。可选：省略时包会生成一个随机的，但这样输出就不可复现——尽量让用户给一个 seed。
+1. **seed** —— 用来确定性地产生头像的字符串。可选：如果未提供，默认使用当前 Unix 时间戳（秒）作为 seed，这样每次都会不同；同时要把本次实际使用的 seed 告诉用户。
 2. **output path** —— 保存 `.svg` 的路径。如果用户给的是目录，则拼上 `<seed>.svg`。如果完全没给路径，则默认写到当前工作目录下的 `./<seed>.svg`，并告诉用户你用的是这个路径。
 
-两者任一不明确时，先问用户再执行。
+只有在输出路径不明确时，才先问用户再执行。
 
 ## 执行
 
@@ -30,7 +30,7 @@ npx -y @bitmappunks/avatar-generator@0.0.5 --out "<output-path>" --seed "<seed>"
 
 - `-y` 自动接受 npx 的安装提示。
 - `@0.0.5` 版本锁必须保留——绝不要不带版本或用 `@latest` 跑。
-- 仅当用户明确要随机头像时才省略 `--seed`。
+- `<seed>` 优先使用用户提供的值；如果没有提供，则使用当前 Unix 时间戳（秒）。
 
 ## 确认
 

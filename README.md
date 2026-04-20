@@ -1,3 +1,5 @@
+[English](README.md) · [中文](README-zh.md)
+
 # Avatar Generator Skill
 
 A skill that generates deterministic pixel-art avatars as SVG from any seed string. Powered by [`@bitmappunks/avatar-generator`](https://www.npmjs.com/package/@bitmappunks/avatar-generator), pinned to version `0.0.5` and invoked via `npx` — no global install required.
@@ -45,11 +47,13 @@ The agent will call:
 npx -y @bitmappunks/avatar-generator@0.0.5 --out "<path>" --seed "<seed>"
 ```
 
+If you do not provide a seed, the agent should use the current Unix timestamp (seconds) as the default seed so each run produces a different avatar.
+
 ## Inputs
 
 | Input | Required | Notes |
 |-------|----------|-------|
-| `seed` | Recommended | Any string. Same seed → same avatar. Omit only if you explicitly want a random one. |
+| `seed` | Optional | Any string. Same seed → same avatar. If omitted, default to the current Unix timestamp in seconds so each run differs while still recording the exact seed used. |
 | `output path` | Required | Absolute or relative `.svg` path. If you pass a directory, the skill appends `<seed>.svg`. |
 
 ## Output
