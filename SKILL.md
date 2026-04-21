@@ -1,6 +1,6 @@
 ---
 name: bmp-avatar-generator
-version: 0.1.1
+version: 0.1.2
 description: Generate a deterministic pixel-art avatar SVG from a seed string using the @bitmappunks/avatar-generator npm package (version 0.0.5, run via npx), and save it to a specified file path. Use this whenever the user asks to create, generate, make, or produce an avatar from a seed, name, or ID, including requests like "avatar for user X", "generate an avatar", "make me an avatar", "bitmappunks", or any mention of avatar generation tied to a deterministic input string.
 author: BitmapPunks
 license: MIT
@@ -31,6 +31,16 @@ npx -y @bitmappunks/avatar-generator@0.0.5 --out "<output-path>" --seed "<seed>"
 - `-y` auto-accepts the npx install prompt.
 - The `@0.0.5` pin is required — never run it unpinned (`@latest` or bare).
 - Resolve `<seed>` to the user-provided seed, otherwise use the current Unix timestamp in seconds.
+
+## Preview
+
+Render the generated SVG inline in the terminal using the bundled `scripts/svg-tui.js` (resolve its path from this skill's base directory, shown in the skill-load message):
+
+```bash
+node "<skill-base-dir>/scripts/svg-tui.js" "<output-path>"
+```
+
+It parses the avatar's pixel stripes and prints them as ANSI truecolor blocks — works in any terminal transcript that supports 24-bit color, with no external dependency beyond `node` (already required by `npx`).
 
 ## Confirm
 

@@ -1,6 +1,6 @@
 {
   "name": "bmp-avatar-generator",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Generate deterministic pixel-art avatar SVGs from seed strings, powered by @bitmappunks/avatar-generator (pinned to 0.0.5, run via npx).",
   "author": "BitmapPunks",
   "license": "MIT",

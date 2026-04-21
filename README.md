@@ -31,6 +31,17 @@ For other agents, substitute the appropriate skills directory (e.g. `~/.openclaw
 clawhub install bmp-avatar-generator
 ```
 
+### Optional: enable the `/gen-avatar` slash command
+
+The repo also ships a slash command at `commands/gen-avatar.md`. Symlink (or copy) it into your agent's commands directory to enable `/gen-avatar <seed> [output-path]`:
+
+```bash
+# Claude Code
+ln -s ~/.claude/skills/avatar-generator/commands/gen-avatar.md ~/.claude/commands/gen-avatar.md
+```
+
+For other agents, substitute the appropriate commands directory. After this, `/gen-avatar alice ./alice.svg` generates the avatar directly — no prose needed.
+
 The skill runs `@bitmappunks/avatar-generator@0.0.5` on demand via `npx`; the first call downloads it into the npx cache, later calls reuse the cache.
 
 ## Usage
@@ -71,6 +82,8 @@ Do not change the pin without coordinating with consumers.
 
 - Node.js (any recent LTS)
 - `npx` (bundled with npm)
+
+Terminal preview uses the bundled `svg-tui.js` — no extra dependency. Any terminal with 24-bit color support will render it.
 
 ## License
 

@@ -31,6 +31,17 @@ git clone https://github.com/bitmappunks-com/avatar-generator-skill.git avatar-g
 clawhub install bmp-avatar-generator
 ```
 
+### 可选：启用 `/gen-avatar` 斜杠命令
+
+仓库里自带一个斜杠命令 `commands/gen-avatar.md`。把它软链（或拷贝）到 agent 的 commands 目录，就能直接用 `/gen-avatar <seed> [output-path]`：
+
+```bash
+# Claude Code
+ln -s ~/.claude/skills/avatar-generator/commands/gen-avatar.md ~/.claude/commands/gen-avatar.md
+```
+
+其他 agent 换成对应的 commands 目录即可。配好后 `/gen-avatar alice ./alice.svg` 一条命令直接出图，不需要再写自然语言。
+
 skill 通过 `npx` 按需运行 `@bitmappunks/avatar-generator@0.0.5`；首次调用会把它下载进 npx 缓存，之后的调用直接复用缓存。
 
 ## 使用
@@ -71,6 +82,8 @@ npx -y @bitmappunks/avatar-generator@0.0.5 --out "<path>" --seed "<seed>"
 
 - Node.js（任意近期 LTS）
 - `npx`（随 npm 一起安装）
+
+终端预览用 skill 自带的 `svg-tui.js`——不需要额外装依赖，任何支持 24 位色的终端都能直接渲染。
 
 ## 许可
 
